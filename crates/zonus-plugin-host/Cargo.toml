@@ -1,0 +1,53 @@
+[package]
+name = "zonus-plugin-host"
+autotests = false
+description = "CLAP, VST3, AU, LV2 and JSFX hosting and the out-of-process scanner, behind zonus-plugin-api."
+license = "GPL-3.0-only"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+zonus-plugin-api = { path = "../zonus-plugin-api" }
+zonus-ysfx-sys = { path = "../zonus-ysfx-sys" }
+zonus-lv2-sys = { path = "../zonus-lv2-sys" }
+zonus-clap-sys.workspace = true
+zonus-clap-ext.workspace = true
+libloading = "0.9.0"
+vst3 = "0.3.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+# Linux and the BSDs: the editors' file descriptors, polled on the main thread (CLAP's posix-fd
+# support, VST3's IRunLoop).
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+libc = "0.2.191"
+
+# Audio Units: macOS only.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+block2 = "0.6.2"
+objc2-audio-toolbox = { version = "0.3.2", default-features = false, features = ["std", "AudioComponent", "AUComponent", "AudioUnitProperties", "AudioUnitUtilities", "MusicDevice", "objc2-core-foundation", "objc2-core-audio-types", "block2"] }
+objc2-core-audio-types = { version = "0.3.2", default-features = false, features = ["std", "CoreAudioBaseTypes"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFBase", "CFString", "CFData", "CFPropertyList", "CFURL", "CFBundle", "CFRunLoop", "CFDate", "CFError"] }
+
+[dev-dependencies]
+# Test-only: a real window to embed plugin editors in (tests/clap_editors.rs).
+baseview = "0.4.1"
+raw-window-handle = "0.6.2"
+
+[[bin]]
+name = "zonus-plugin-scan"
+path = "src/bin/zonus-plugin-scan.rs"
+
+# One libtest binary for every test file, and one for the real installed plug-ins, which need the
+# process's main thread (JUCE-based plug-ins expect it): a harness of its own.
+[[test]]
+name = "host"
+path = "tests/host.rs"
+
+[[test]]
+name = "installed"
+path = "tests/installed.rs"
+harness = false

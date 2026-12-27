@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/zonus-plugin-api", "crates/zonus-plugin-host", "crates/zonus-clap-test-plugin", "crates/zonus-vst3-test-plugin", "crates/zonus-ysfx-sys", "crates/zonus-lv2-sys", "crates/zonus-lv2-test-plugin"]
+exclude = ["tools"]
+
+[workspace.package]
+edition = "2024"
+version = "0.16.1"
+publish = false
+repository = "https://github.com/zonus-audio/zonus-plugin-host"
+
+# The CLAP bindings and the Zonus extensions, from a zonus-device-sdk checkout BESIDE this
+# repository. The app's rs/.deps has the same layout, so the app
+# builds this crate against the zonus-device-sdk tag its rs/libs.toml pins.
+[workspace.dependencies]
+# The version is the SDK release this host is built with: a sibling checkout at
+# an older tag fails to resolve, rather than building against an SDK without the extension.
+zonus-clap-sys = { path = "../zonus-device-sdk/crates/zonus-clap-sys", version = "0.28" }
+zonus-clap-ext = { path = "../zonus-device-sdk/crates/zonus-clap-ext", version = "0.28" }

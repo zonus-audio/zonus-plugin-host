@@ -1,0 +1,3 @@
+# Vendored sources stay byte-identical to upstream.
+crates/zonus-ysfx-sys/ysfx/** -text
+crates/zonus-lv2-sys/vendor/** -text

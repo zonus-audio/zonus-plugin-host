@@ -1,0 +1,12 @@
+[package]
+name = "zonus-lv2-sys"
+description = "The LV2 host libraries (lilv, suil, serd, sord, sratom, zix) and the LV2 headers vendored, built with cc, with bindings generated once by bindgen."
+license = "ISC"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+links = "lilv"
+
+[build-dependencies]
+cc = "1.9"

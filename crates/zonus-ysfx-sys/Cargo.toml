@@ -1,0 +1,12 @@
+[package]
+name = "zonus-ysfx-sys"
+description = "ysfx (the JSFX engine, JoepVanlier's fork, Apache-2.0 library only) vendored, built with cc, with bindings generated once by bindgen."
+license = "Apache-2.0"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+links = "ysfx"
+
+[build-dependencies]
+cc = "1.9"

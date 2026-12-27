@@ -1,0 +1,15 @@
+[package]
+name = "zonus-clap-test-plugin"
+description = "A small CLAP plugin bundle the CLAP host's tests run against: three plugins in one file, the Zonus extensions, and thread checks that count violations."
+license = "GPL-3.0-only"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zonus-clap-sys.workspace = true
+zonus-clap-ext.workspace = true

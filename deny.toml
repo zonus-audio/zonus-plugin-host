@@ -1,0 +1,26 @@
+# cargo-deny configuration. GPL repository (app side). MPL-2.0 allowed; GPL/LGPL dependencies need an explicit decision.
+# Run: cargo deny check licenses bans sources advisories
+
+[graph]
+all-features = true
+
+[licenses]
+version = 2
+confidence-threshold = 0.93
+# Our own crates are publish = false; their licence is set per crate and reviewed by hand.
+private = { ignore = true }
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "Unicode-3.0", "Unlicense", "CC0-1.0", "BSL-1.0", "MPL-2.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Path dependencies between our own unpublished crates carry no version.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = []
+
+[advisories]
+version = 2

@@ -1,0 +1,14 @@
+# Dev-only: regenerates the committed bindings of zonus-ysfx-sys. Its own workspace, so bindgen
+# and libclang stay out of the host's build and lock file.
+[package]
+name = "regen-ysfx-bindings"
+description = "Regenerates the committed ysfx bindings with bindgen."
+license = "Apache-2.0"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+bindgen = { version = "0.73.2", default-features = false, features = ["runtime"] }
